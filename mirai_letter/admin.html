@@ -22,6 +22,7 @@
   .b-pend{background:#c8323c;color:#fff}.b-app{background:#2e8b57;color:#fff}.b-hid{background:#666;color:#fff}
   .letter-box{background:#fbf3df;color:#26305a;border-radius:10px;padding:12px 14px;margin-bottom:10px}
   .qr-modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+  .qr-modal[hidden]{display:none}
   .qr-box{background:#fff;color:#222;padding:24px;border-radius:16px;max-width:360px;width:100%;text-align:center}
 </style>
 </head>
@@ -32,7 +33,6 @@
     <button id="logoutBtn" class="sub" hidden>ログアウト</button>
   </div>
 
-  <!-- ログイン画面 -->
   <div id="loginView" class="card">
     <p style="margin-top:0;font-size:14px">Firebase Authentication に登録した管理者アカウントでログインしてください。</p>
     <label>メールアドレス</label><input type="email" id="email" placeholder="example@gmail.com">
@@ -41,7 +41,6 @@
     <p id="loginErr" style="color:#ff8080;font-size:13px"></p>
   </div>
 
-  <!-- 管理画面本体 -->
   <div id="adminView" hidden>
     <div class="card">
       <h2 style="margin-top:0">➕ 新規店舗の登録・メニュー編集</h2>
@@ -124,18 +123,22 @@ $("#loginBtn").onclick = async () => {
   try {
     await signInWithEmailAndPassword(auth, $("#email").value.trim(), $("#pass").value);
   } catch (e) {
-    $("#loginErr").textContent = "ログイン失敗：メールアドレスかパスワードを確認してください";
+    $("#loginErr").textContent = "ログイン失敗：" + (e.message || "メールアドレスかパスワードを確認してください");
   }
 };
 $("#logoutBtn").onclick = () => signOut(auth);
 
 async function refreshAll() {
-  const sSnap = await getDocs(collection(db, "shops"));
-  allShops = sSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-  const lSnap = await getDocs(query(collection(db, "letters"), orderBy("createdAt", "desc"), limit(50)));
-  allLetters = lSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-  renderShops();
-  renderLetters();
+  try {
+    const sSnap = await getDocs(collection(db, "shops"));
+    allShops = sSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const lSnap = await getDocs(query(collection(db, "letters"), orderBy("createdAt", "desc"), limit(50)));
+    allLetters = lSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderShops();
+    renderLetters();
+  } catch (e) {
+    alert("データの読み込みに失敗しました：" + e.message);
+  }
 }
 
 function baseUrl() {
@@ -193,9 +196,13 @@ $("#saveShopBtn").onclick = async () => {
   const menus = $("#sMenus").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   if (!/^[a-zA-Z0-9_-]+$/.test(id)) { alert("店舗IDは半角英数字・ハイフン・アンダーバーのみで入力してください"); return; }
   if (!name) { alert("店名を入力してください"); return; }
-  await setDoc(doc(db, "shops", id), { name, pin, menus });
-  alert("店舗「" + name + "」を保存しました！");
-  refreshAll();
+  try {
+    await setDoc(doc(db, "shops", id), { name, pin, menus });
+    alert("店舗「" + name + "」を保存しました！");
+    refreshAll();
+  } catch (e) {
+    alert("保存エラー：" + e.message);
+  }
 };
 
 $("#clearFormBtn").onclick = () => { $("#sId").value = ""; $("#sName").value = ""; $("#sPin").value = "1234"; $("#sMenus").value = ""; };
