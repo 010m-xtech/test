@@ -285,7 +285,7 @@ function post() {
   const hasPresets = parsedMenus.length > 0;
   const isCustom = !hasPresets || draft.menu === "__custom__";
   return `<div class="paper write"><i class="tape"></i><div class="pen" id="pen">✒️</div>
-  <div class="lined"><div class="dt">${dateStr()}</div><div class="to">ここに訪れるあなたへ</div><div class="q"><b>①</b>どのメニューへの手紙ですか？（美味しかった・良かったもの）</div></div>
+  <div class="lined"><div class="dt">${dateStr()}</div><div class="to">ここに訪れるあなたへ</div><div class="q"><b>①</b>どのメニューへの手紙ですか？（おすすめ！・美味しかった）</div></div>
   ${hasPresets ? `<div class="chips">
     ${parsedMenus.map(m => `<button data-menu="${esc(m.n)}" class="${draft.menu === m.n ? "on" : ""}">${m.e} ${esc(m.n)}</button>`).join("")}
     <button data-menu="__custom__" class="${draft.menu === "__custom__" ? "on" : ""}">その他（メニュー名を入力）</button>
