@@ -276,7 +276,7 @@ function view() {
   const list = L.filter(p => !filter || p.menu === filter).sort((a, b) => (isHof(b) - isHof(a)) || ((b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0)));
   const menuTags = Object.keys(cnt).map(name => `<button data-f="${esc(name)}" class="${filter === name ? "on" : ""}">${emojiOf(name)} ${esc(name)} <b>${cnt[name]}</b></button>`).join("");
   return `<div class="meta hint">✉️ メニューをタップすると、そのメニューへの手紙だけを読めます。手紙は30日で消えていきます。たくさんの人が「素敵」と感じた手紙は「✨ 殿堂入り」として、30日を過ぎても残ります。</div>
-  <div class="row tags" style="margin:10px 0 14px"><button data-f="" class="${!filter ? "on" : ""}">すべて <b>${L.length}</b></button>${menuTags}</div>
+  <div class="row tags" style="margin:10px 0 14px"><button data-f="" class="${!filter ? "on" : ""}">すべての手紙 <b>${L.length}</b></button>${menuTags}</div>
   ${list.map((p, n) => card(p, false, n)).join("") || `<p class="meta">まだ公開された手紙がありません。最初の1通を書いてみませんか？</p>`}`;
 }
 
@@ -285,9 +285,9 @@ function post() {
   const hasPresets = parsedMenus.length > 0;
   const isCustom = !hasPresets || draft.menu === "__custom__";
   return `<div class="paper write"><i class="tape"></i><div class="pen" id="pen">✒️</div>
-  <div class="lined"><div class="dt">${dateStr()}</div><div class="to">この先ここに訪れる誰かへ、<br>あなたのお気に入りを教えてください！</div><div class="q"><b>①</b>どんなメニューをおすすめしますか？（おすすめ・美味しかった）</div></div>
+  <div class="lined"><div class="dt">${dateStr()}</div><div class="to" style="color:#b3262f">この先ここに訪れる誰かへ、<br>あなたのお気に入りを教えてください！</div><div class="q"><b>①</b>どんなメニューをおススメしますか？（おすすめ・美味しかった）</div></div>
   ${hasPresets ? `<div class="chips">
-    <button data-menu="__custom__" class="${draft.menu === "__custom__" ? "on" : ""}" style="width:100%;text-align:center;font-weight:700">✍️ おすすめメニュー名入力</button>
+    <button data-menu="__custom__" class="${draft.menu === "__custom__" ? "on" : ""}" style="width:100%;text-align:center;font-weight:700;color:#b3262f">✍️ おすすめメニュー名入力</button>
     ${parsedMenus.map(m => `<button data-menu="${esc(m.n)}" class="${draft.menu === m.n ? "on" : ""}">${m.e} ${esc(m.n)}</button>`).join("")}
   </div>` : ""}
   ${isCustom ? `<div style="margin:6px 0 10px"><input type="text" id="tmenu" maxlength="30" placeholder="メニュー名を入力してください（例：自家製チーズケーキ）" value="${esc(draft.customMenu)}"></div>` : ""}
