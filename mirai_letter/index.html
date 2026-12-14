@@ -285,10 +285,10 @@ function post() {
   const hasPresets = parsedMenus.length > 0;
   const isCustom = !hasPresets || draft.menu === "__custom__";
   return `<div class="paper write"><i class="tape"></i><div class="pen" id="pen">✒️</div>
-  <div class="lined"><div class="dt">${dateStr()}</div><div class="to">この先ここに訪れる誰かへ、あなたのお気に入りを教えてください！</div><div class="q"><b>①</b>どんなメニューをおススメしますか？（おすすめ・美味しかった）</div></div>
+  <div class="lined"><div class="dt">${dateStr()}</div><div class="to">この先ここに訪れる誰かへ、<br>あなたのお気に入りを教えてください！</div><div class="q"><b>①</b>どんなメニューをおすすめしますか？（おすすめ・美味しかった）</div></div>
   ${hasPresets ? `<div class="chips">
+    <button data-menu="__custom__" class="${draft.menu === "__custom__" ? "on" : ""}" style="width:100%;text-align:center;font-weight:700">✍️ おすすめメニュー名入力</button>
     ${parsedMenus.map(m => `<button data-menu="${esc(m.n)}" class="${draft.menu === m.n ? "on" : ""}">${m.e} ${esc(m.n)}</button>`).join("")}
-    <button data-menu="__custom__" class="${draft.menu === "__custom__" ? "on" : ""}">その他（メニュー名を入力）</button>
   </div>` : ""}
   ${isCustom ? `<div style="margin:6px 0 10px"><input type="text" id="tmenu" maxlength="30" placeholder="メニュー名を入力してください（例：自家製チーズケーキ）" value="${esc(draft.customMenu)}"></div>` : ""}
   <div class="lined"><div class="q"><b>②</b>そのメニューとの思い出・感想</div></div>
