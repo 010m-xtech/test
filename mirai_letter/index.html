@@ -252,10 +252,10 @@ function card(p, owner, n) {
     <div class="pm"><span>${p.status === "pending" ? "承認<br>待ち" : hof ? "殿堂入り" : "あと<b>" + left + "</b>日"}</span></div>
     <div class="lined">
       <div class="dt">${dateStr(p.createdAt)} ${p.status === "pending" ? '<span class="badge-pend">未公開・確認待ち</span>' : ""}</div>
-      <div class="to">ここに訪れたあなたへ</div>
+      <div class="to">以前、ここに訪れた誰かのお気に入り</div>
       <div class="mn"><span>${emojiOf(p.menu)} 「${esc(p.menu)}」のこと</span></div>
       <p>${esc(p.a)}</p>
-      <div class="mn">これから訪れるあなたへ</div>
+      <div class="mn">ここを訪れたあなたへのメッセージ</div>
       <p>${esc(p.b)}</p>
       <div class="fr">${p.read ? `<span class="stamp">店主も読みました</span> ` : ""}訪れた誰かより</div>
     </div>
@@ -285,13 +285,13 @@ function post() {
   const hasPresets = parsedMenus.length > 0;
   const isCustom = !hasPresets || draft.menu === "__custom__";
   return `<div class="paper write"><i class="tape"></i><div class="pen" id="pen">✒️</div>
-  <div class="lined"><div class="dt">${dateStr()}</div><div class="to">ここに訪れるあなたへ</div><div class="q"><b>①</b>どのメニューへの手紙ですか？（おすすめ！・美味しかった）</div></div>
+  <div class="lined"><div class="dt">${dateStr()}</div><div class="to">この先ここに訪れる誰かへ、あなたのお気に入りを教えてください！</div><div class="q"><b>①</b>どんなメニューをおススメしますか？（おすすめ・美味しかった）</div></div>
   ${hasPresets ? `<div class="chips">
     ${parsedMenus.map(m => `<button data-menu="${esc(m.n)}" class="${draft.menu === m.n ? "on" : ""}">${m.e} ${esc(m.n)}</button>`).join("")}
     <button data-menu="__custom__" class="${draft.menu === "__custom__" ? "on" : ""}">その他（メニュー名を入力）</button>
   </div>` : ""}
   ${isCustom ? `<div style="margin:6px 0 10px"><input type="text" id="tmenu" maxlength="30" placeholder="メニュー名を入力してください（例：自家製チーズケーキ）" value="${esc(draft.customMenu)}"></div>` : ""}
-  <div class="lined"><div class="q"><b>②</b>そのメニューの思い出・感想</div></div>
+  <div class="lined"><div class="q"><b>②</b>そのメニューとの思い出・感想</div></div>
   <textarea id="ta" rows="3" maxlength="100" placeholder="例：友だちと久しぶりに乾杯。濃いめで最高でした">${esc(draft.a)}</textarea>
   <div class="lined"><div class="q"><b>③</b>これから訪れる誰かへのポジティブメッセージをどうぞ！</div></div>
   <div class="chips">${SEEDS.map(s => `<button data-seed="${s}" style="font-size:12px">${s}</button>`).join("")}</div>
