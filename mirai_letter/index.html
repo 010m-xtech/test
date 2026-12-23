@@ -169,6 +169,47 @@ h2{font-family:var(--serif);font-size:16px;margin:18px 0 8px;color:var(--gold)}
 @keyframes bob{50%{transform:translateY(-5px) rotate(-6deg)}}
 @keyframes pulse{50%{box-shadow:0 0 22px rgba(255,200,100,.85)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+ /* 見出しが右上のスタンプと重ならず、1行に収まるようにする */
+.paper .to{
+  font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+  font-size:13px;
+  font-weight:700;
+  color:#8a6d4a;
+  padding-right:66px;
+  white-space:nowrap;
+  letter-spacing:.02em;
+}
+/* 項目名（ラベル）をすっきりしたゴシック体にして区別する */
+.paper .mn{
+  font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+  font-size:13px;
+  font-weight:700;
+  color:#8a4f2b;
+  margin-top:10px;
+  margin-bottom:2px;
+}
+.paper .mn span{
+  background:rgba(255,196,80,.4);
+  padding:2px 8px;
+  border-radius:6px;
+  color:#5a2a14;
+}
+/* コメント本文を主役にして、左に縦ラインを入れる */
+.paper .lined p{
+  font-family:var(--hand);
+  font-size:17px;
+  line-height:1.6;
+  color:#26305a;
+  padding:2px 0 6px 8px;
+  margin:2px 0 6px;
+  border-left:2px solid rgba(200,160,90,.55);
+}
+/* 1つ目のコメントと2つ目の項目の間に点線の区切りを入れる */
+.paper .lined p + .mn{
+  border-top:1px dashed rgba(150,120,80,.35);
+  padding-top:8px;
+  margin-top:6px;
+} 
 </style>
 </head>
 <body>
@@ -332,7 +373,7 @@ function card(p, owner, n) {
     <div class="pm"><span>${p.status === "pending" ? "承認<br>待ち" : hof ? "殿堂入り" : "あと<b>" + left + "</b>日"}</span></div>
     <div class="lined">
       <div class="dt">${dateStr(p.createdAt)} ${p.status === "pending" ? '<span class="badge-pend">未公開・確認待ち</span>' : ""}</div>
-      <div class="to">以前、ここに訪れた誰かのお気に入り</div>
+      <div class="to">ここに訪れた誰かのお気に入り</div>
       <div class="mn"><span>${emojiOf(p.menu)} 「${esc(p.menu)}」のこと</span></div>
       <p>${esc(p.a)}</p>
       <div class="mn">ここを訪れたあなたへのメッセージ</div>
