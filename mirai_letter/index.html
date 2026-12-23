@@ -169,47 +169,68 @@ h2{font-family:var(--serif);font-size:16px;margin:18px 0 8px;color:var(--gold)}
 @keyframes bob{50%{transform:translateY(-5px) rotate(-6deg)}}
 @keyframes pulse{50%{box-shadow:0 0 22px rgba(255,200,100,.85)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
- /* 見出しが右上のスタンプと重ならず、1行に収まるようにする */
+ /* 便箋の背景罫線（横線）を32px間隔に統一し、文字と重ならないようにする */
+.paper .lined{
+  line-height:32px;
+  background-image:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    rgba(180,150,100,.35) 31px,
+    rgba(180,150,100,.35) 32px
+  );
+  background-position:0 0;
+  padding-top:0;
+}
+/* 1行目：見出し（右上のスタンプを避けて1行に収める） */
 .paper .to{
   font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
   font-size:13px;
   font-weight:700;
   color:#8a6d4a;
-  padding-right:66px;
+  height:32px;
+  line-height:32px;
+  margin:0;
+  padding:0 66px 0 0;
   white-space:nowrap;
   letter-spacing:.02em;
 }
-/* 項目名（ラベル）をすっきりしたゴシック体にして区別する */
+/* 2行目：メニュー名（ラベル）を2行目の罫線の上にピタッと収める */
 .paper .mn{
   font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
   font-size:13px;
   font-weight:700;
   color:#8a4f2b;
-  margin-top:10px;
-  margin-bottom:2px;
+  height:32px;
+  line-height:32px;
+  margin:0;
+  padding:0;
 }
 .paper .mn span{
-  background:rgba(255,196,80,.4);
+  background:rgba(255,196,80,.35);
   padding:2px 8px;
   border-radius:6px;
   color:#5a2a14;
+  line-height:1.4;
+  display:inline-block;
+  vertical-align:middle;
 }
-/* コメント本文を主役にして、左に縦ラインを入れる */
+/* 3行目以降：お客様のコメント（何行に伸びても常に罫線の上に乗る） */
 .paper .lined p{
   font-family:var(--hand);
   font-size:17px;
-  line-height:1.6;
+  line-height:32px;
   color:#26305a;
-  padding:2px 0 6px 8px;
-  margin:2px 0 6px;
+  margin:0;
+  padding:0 0 0 8px;
   border-left:2px solid rgba(200,160,90,.55);
 }
-/* 1つ目のコメントと2つ目の項目の間に点線の区切りを入れる */
+/* 点線は完全に削除（余白もゼロにして罫線ズレを防ぐ） */
 .paper .lined p + .mn{
-  border-top:1px dashed rgba(150,120,80,.35);
-  padding-top:8px;
-  margin-top:6px;
-} 
+  border-top:none;
+  padding-top:0;
+  margin-top:0;
+}
 </style>
 </head>
 <body>
