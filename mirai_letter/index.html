@@ -322,10 +322,10 @@ const db = getFirestore(app);
 // 共通仕様：コンテンツ名（フォルダ名と合わせる）
 const CONTENT_NAME = "mirai_letter";
 
-// 共通仕様：tracker.js から店舗IDを取得
-const shopId = (window.Tracker && typeof window.Tracker.getShopId === "function")
+// 共通仕様：tracker.js から取得し、取得できない場合はURLパラメータ(?shop=...)から直接取得
+const shopId = (window.Tracker && typeof window.Tracker.getShopId === "function" && window.Tracker.getShopId())
   ? window.Tracker.getShopId()
-  : "";
+  : (new URLSearchParams(location.search).get("shop") || "");
 
 // 共通仕様：ログ送信ヘルパー（5秒重複ガードは tracker.js 側で自動処理）
 function trackEvent(eventName, result = "") {
