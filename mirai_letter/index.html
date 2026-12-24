@@ -1,4 +1,3 @@
-HTML
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -6,6 +5,7 @@ HTML
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>ここに訪れる未来のあなたへ</title>
+<script src="../tracker.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kurenaido&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -169,7 +169,7 @@ h2{font-family:var(--serif);font-size:16px;margin:18px 0 8px;color:var(--gold)}
 @keyframes bob{50%{transform:translateY(-5px) rotate(-6deg)}}
 @keyframes pulse{50%{box-shadow:0 0 22px rgba(255,200,100,.85)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
- /* 便箋の背景罫線（横線）を32px間隔に統一し、文字と重ならないようにする */
+/* 便箋の背景罫線（横線）を32px間隔に統一し、文字と重ならないようにする */
 .paper .lined{
   line-height:32px;
   background-image:repeating-linear-gradient(
@@ -319,8 +319,25 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-const params = new URLSearchParams(location.search);
-const shopId = params.get("shop") || "demo";
+// 共通仕様：コンテンツ名（フォルダ名と合わせる）
+const CONTENT_NAME = "mirai_letter";
+
+// 共通仕様：tracker.js から店舗IDを取得
+const shopId = (window.Tracker && typeof window.Tracker.getShopId === "function")
+  ? window.Tracker.getShopId()
+  : "";
+
+// 共通仕様：ログ送信ヘルパー（5秒重複ガードは tracker.js 側で自動処理）
+function trackEvent(eventName, result = "") {
+  if (window.Tracker && typeof window.Tracker.send === "function") {
+    window.Tracker.send({
+      type: "event",
+      event_name: eventName,
+      content_name: CONTENT_NAME,
+      result: String(result)
+    });
+  }
+}
 
 const SEEDS = ["初めて来たあなたへ、","迷っているあなたへ、","今日がんばったあなたへ、","大切な人と来たあなたへ、"];
 const HOF = 10;
@@ -367,6 +384,10 @@ const liveApproved = () => letters.filter(p => p.status === "approved" && (getAg
 const pendingList = () => letters.filter(p => p.status === "pending");
 
 async function loadAll() {
+  if (!shopId) {
+    // tracker.js のブロック画面表示を邪魔せず処理を終える
+    return;
+  }
   try {
     const sSnap = await getDoc(doc(db, "shops", shopId));
     if (sSnap.exists()) {
@@ -490,8 +511,15 @@ function keep() {
 document.addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b || busy) return;
   const d = b.dataset;
-  if (d.t) { if (d.t !== "owner") unlocked = false; tab = d.t; ANIM = true; render(); return; }
-  if (d.f !== undefined) { filter = d.f; ANIM = true; render(); return; }
+  if (d.t) {
+    if (d.t !== "owner") unlocked = false;
+    tab = d.t; ANIM = true; render();
+    return;
+  }
+  if (d.f !== undefined) {
+    filter = d.f; ANIM = true; render();
+    return;
+  }
   if (d.menu) { keep(); draft.menu = d.menu; render(); return; }
   if (d.seed) { keep(); draft.b = d.seed + draft.b; render(); return; }
 
@@ -560,6 +588,8 @@ document.addEventListener("click", async e => {
         read: false,
         createdAt: serverTimestamp()
       });
+      // 手紙投稿時：E列は空欄、G列に結果（メニュー名）を記録
+      trackEvent("", "手紙を投稿（" + finalMenu + "）");
       localStorage.setItem("lastpost_" + shopId, String(Date.now()));
       draft = { menu: "", customMenu: "", a: "", b: "" };
       filter = ""; tab = "view"; ANIM = true;
@@ -584,7 +614,7 @@ size();addEventListener("resize",size);requestAnimationFrame(f)})();
 // イントロ制御
 const intro=$("#intro"),vid=$("#vid"),appEl=$("#app");let shown=false;
 function st(){if(!shown){shown=true;$("#introtext").classList.add("show")}}
-function openApp(){ANIM=true;render();st();intro.classList.add("gone");appEl.hidden=false;window.scrollTo(0,0);setTimeout(()=>intro.remove(),1000)}
+function openApp(){ANIM=true;render();st();intro.classList.add("gone");appEl.hidden=false;window.scrollTo(0,0);trackEvent("page_open","");setTimeout(()=>intro.remove(),1000)}
 vid.addEventListener("timeupdate",()=>{if(vid.currentTime>6)st()});
 vid.addEventListener("ended",st);vid.addEventListener("error",st);
 setTimeout(st,8500);
