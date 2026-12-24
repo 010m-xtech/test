@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ここに訪れる未来のあなたへ</title>
 <script src="../tracker.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kurenaido&family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -236,7 +238,7 @@ h2{font-family:var(--serif);font-size:16px;margin:18px 0 8px;color:var(--gold)}
 <body>
 <div id="photo"></div><canvas id="sky"></canvas>
 <section id="intro">
-  <video id="vid" src="./intro.mp4" muted playsinline autoplay preload="auto"></video>
+  <video id="vid" src="./intro.mp4" muted playsinline autoplay preload="metadata"></video>
   <div class="veil"></div>
   <button id="snd" class="ghost">🔇</button><button id="skip" class="ghost">スキップ</button>
   <div class="introtext" id="introtext"><small>FOR THE ONE WHO COMES NEXT</small><h1>ここに訪れる<br>未来のあなたへ</h1><p>知らない誰かが残した、小さな手紙があります。</p><button class="main" id="enter">ページをひらく ✨</button></div>
