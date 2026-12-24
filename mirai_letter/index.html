@@ -449,6 +449,7 @@ function post() {
   const isCustom = !hasPresets || draft.menu === "__custom__";
   return `<div class="paper write"><i class="tape"></i><div class="pen" id="pen">✒️</div>
   <div class="lined"><div class="dt">${dateStr()}</div><div class="to" style="color:#b3262f;padding-right:0;height:auto;white-space:normal;line-height:32px">この先ここに訪れる誰かへ、<br>あなたのお気に入りを教えてください！</div><div class="q"><b>①</b>どんなメニューをおススメしますか？（おすすめ・美味しかった）</div></div>
+  ${hasPresets ? `<div class="chips">
     <button data-menu="__custom__" class="${draft.menu === "__custom__" ? "on" : ""}" style="width:100%;text-align:center;font-weight:700;color:#b3262f">✍️ おすすめメニュー名入力</button>
     ${parsedMenus.map(m => `<button data-menu="${esc(m.n)}" class="${draft.menu === m.n ? "on" : ""}">${m.e} ${esc(m.n)}</button>`).join("")}
   </div>` : ""}
