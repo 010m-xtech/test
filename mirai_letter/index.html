@@ -59,9 +59,9 @@ input[type=password]{width:9em;text-align:center;font-size:20px;letter-spacing:.
 .env2 .sheet{position:relative;z-index:1;margin:56px 8% 0;padding:22px 12px 70px;text-align:center;background-color:#fffdf5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:3px 3px 0 0;transform:rotate(-.7deg);box-shadow:0 -4px 12px rgba(0,0,0,.22);color:var(--ink-blue)}
 .env2 .from{font-family:var(--hand);font-size:12px;letter-spacing:.24em;color:#8a6d4a}
 .env2 .from span{letter-spacing:.08em;color:var(--ink-blue);margin-left:10px;font-size:13px}
-.env2 .sheet h1{font-family:var(--serif);font-size:22px;line-height:1.4;margin:6px 0 0;color:var(--ink-blue);text-shadow:none;font-weight:700}
+.env2 .sheet h1{font-family:var(--serif);font-size:clamp(16px,4.8vw,22px);line-height:1.4;margin:6px 0 0;color:var(--ink-blue);text-shadow:none;font-weight:700;white-space:nowrap}
 .env2 .sheet h1:after{content:"";display:block;width:54px;height:1px;margin:8px auto 0;background:#c8a96a}
-.env2 .guide{font-family:var(--hand);font-size:14px;line-height:1.7;color:#6b5a44;margin-top:10px}
+.env2 .guide{font-family:var(--hand);font-size:clamp(11.5px,3.3vw,14px);line-height:1.7;color:#6b5a44;margin-top:10px}
 .env2 .guide:after{content:"▼";display:block;color:#c8323c;font-size:12px;animation:nudge 1.3s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(5px)}}
 .fwrap{position:relative;z-index:2;margin-top:-86px;filter:drop-shadow(0 -2px 3px rgba(60,35,10,.4))}
@@ -448,7 +448,7 @@ function post() {
   const hasPresets = parsedMenus.length > 0;
   const isCustom = !hasPresets || draft.menu === "__custom__";
   return `<div class="paper write"><i class="tape"></i><div class="pen" id="pen">✒️</div>
-  <div class="lined"><div class="dt">${dateStr()}</div><div class="to" style="color:#b3262f;padding-right:0">この先ここに訪れる誰かへ、あなたのお気に入りを教えてください！</div><div class="q"><b>①</b>どんなメニューをおススメしますか？（おすすめ・美味しかった）</div></div>
+  <div class="lined"><div class="dt">${dateStr()}</div><div class="to" style="color:#b3262f;padding-right:0;height:auto;white-space:normal;line-height:32px">この先ここに訪れる誰かへ、<br>あなたのお気に入りを教えてください！</div><div class="q"><b>①</b>どんなメニューをおススメしますか？（おすすめ・美味しかった）</div></div>
     <button data-menu="__custom__" class="${draft.menu === "__custom__" ? "on" : ""}" style="width:100%;text-align:center;font-weight:700;color:#b3262f">✍️ おすすめメニュー名入力</button>
     ${parsedMenus.map(m => `<button data-menu="${esc(m.n)}" class="${draft.menu === m.n ? "on" : ""}">${m.e} ${esc(m.n)}</button>`).join("")}
   </div>` : ""}
